@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multi Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input {
+            width: 200px;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+        button {
+            margin: 5px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <label id="label1">Input 1</label><br>
+    <input type="number" id="input1"><br>
+
+    <label id="label2">Input 2</label><br>
+    <input type="number" id="input2"><br>
+
+    <button onclick="resetAll()">Reset</button>
+
+    <hr>
+
+    <button onclick="calcArea()">Calc Area</button>
+    <button onclick="calcPerimeter()">Calc Perimeter</button>
+    <button onclick="calcAverage()">Calc Average</button>
+    <button onclick="calcBMI()">Calc BMI</button>
+    <button onclick="calcTotalMinutes()">Calc Total Minutes</button>
+    <button onclick="findMax()">Find Max Value</button>
+
+    <div id="result">Result: </div>
+
+    <script>
+        const input1 = document.getElementById("input1");
+        const input2 = document.getElementById("input2");
+        const label1 = document.getElementById("label1");
+        const label2 = document.getElementById("label2");
+        const result = document.getElementById("result");
+
+        function getValues() {
+            return {
+                a: parseFloat(input1.value),
+                b: parseFloat(input2.value)
+            };
+        }
+
+        function resetAll() {
+            input1.value = "";
+            input2.value = "";
+            label1.textContent = "Input 1";
+            label2.textContent = "Input 2";
+            result.textContent = "Result:";
+        }
+
+        function calcArea() {
+            label1.textContent = "Width";
+            label2.textContent = "Height";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + (a * b);
+        }
+
+        function calcPerimeter() {
+            label1.textContent = "Width";
+            label2.textContent = "Height";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + (a + b) * 2;
+        }
+
+        function calcAverage() {
+            label1.textContent = "Number 1";
+            label2.textContent = "Number 2";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + (a + b) / 2;
+        }
+
+        function calcBMI() {
+            label1.textContent = "Weight (kg)";
+            label2.textContent = "Height (m)";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + a / (b * b);
+        }
+
+        function calcTotalMinutes() {
+            label1.textContent = "Hours";
+            label2.textContent = "Minutes";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + (a * 60 + b) + " minutes";
+        }
+
+        function findMax() {
+            label1.textContent = "Value 1";
+            label2.textContent = "Value 2";
+            const { a, b } = getValues();
+            result.textContent = "Result: " + Math.max(a, b);
+        }
+    </script>
+
+</body>
+</html>
